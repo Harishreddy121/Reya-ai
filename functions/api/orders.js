@@ -36,6 +36,11 @@ export async function onRequest({request,env}) {
   }
   const auth=request.headers.get("Authorization")||"";
   if(!env.ADMIN_PASSWORD||auth!=="Bearer "+env.ADMIN_PASSWORD) return json({error:"Admin authentication required."},401);
+  if(body.action==="sales"){
+   const totals=await env.DB.prepare("SELECT COUNT(*) AS total_orders, SUM(CASE WHEN payment_status='PAID' THEN 1 ELSE 0 END) AS paid_orders, COALESCE(SUM(CASE WHEN payment_status='PAID' THEN total_amount ELSE 0 END),0) AS revenue, COALESCE(SUM(CASE WHEN payment_status!='PAID' THEN 1 ELSE 0 END),0) AS unpaid_orders, COALESCE(SUM(CASE WHEN payment_status!='PAID' THEN total_amount ELSE 0 END),0) AS unpaid_value, COALESCE(SUM(CASE WHEN payment_status='PAID' AND strftime('%Y-%m',created_at)=strftime('%Y-%m','now') THEN total_amount ELSE 0 END),0) AS month_revenue FROM orders").first();
+   const best=await env.DB.prepare("SELECT product_name,SUM(quantity) AS units_sold,SUM(total_amount) AS revenue FROM orders WHERE payment_status='PAID' GROUP BY product_name ORDER BY units_sold DESC LIMIT 10").all();
+   return json({ok:true,...totals,best_sellers:best.results||[]});
+  }
   if(body.action==="list"){
    const result=await env.DB.prepare("SELECT * FROM orders ORDER BY created_at DESC LIMIT 200").all();
    return json({ok:true,orders:result.results||[]});
