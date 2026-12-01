@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "id": "porshe-edition",
+    "name": "Porshe edition",
+    "price": 499,
+    "category": "Men Oversized",
+    "front": "./images/products/porshe-edition-black-front.png",
+    "back": "./images/products/porshe-edition-black-back.png",
+    "colors": [
+      {
+        "name": "Black",
+        "back": "./images/products/porshe-edition-black-back.png",
+        "front": "./images/products/porshe-edition-black-front.png"
+      }
+    ],
+    "description": ""
+  }
+]
