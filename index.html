@@ -165,6 +165,16 @@ body{background:radial-gradient(ellipse at 50% -20%,#211a10 0%,#0b0a09 42%,#0808
     </span>
   </a>
 </header>
+<style>
+.reya-install{margin:18px auto 4px;padding:15px 16px;border:1px solid #806238;border-radius:9px;background:linear-gradient(115deg,#21190e,#0b0a08);display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 8px 24px #0005}
+.reya-install-copy{min-width:0}.reya-install-copy strong{display:block;color:#f0dfbd;font:700 17px Georgia,serif;letter-spacing:.5px}.reya-install-copy span{display:block;color:#b9ad9b;font-size:11px;line-height:1.5;margin-top:4px}
+.reya-install-btn{flex:0 0 auto;border:1px solid #e1c17d;border-radius:4px;padding:12px 15px;background:linear-gradient(135deg,#d8b56e,#a77b35);color:#100d08;font-size:11px;font-weight:900;letter-spacing:.5px}
+@media(max-width:480px){.reya-install{align-items:flex-start;padding:13px 11px;gap:9px}.reya-install-copy strong{font-size:15px}.reya-install-copy span{font-size:10px}.reya-install-btn{padding:11px 10px;font-size:10px;white-space:nowrap}}
+</style>
+<section class="reya-install" id="reyaInstallBanner" aria-label="Install REYA app">
+  <div class="reya-install-copy"><strong>GET THE REYA APP</strong><span>Install REYA on your phone for quick access to our latest styles and orders.</span></div>
+  <button class="reya-install-btn" id="reyaInstallButton" type="button">INSTALL APP ↓</button>
+</section>
 <main class="wrap">
 <section class="hero">
 <div><div class="eyebrow">YOUR IDEA. YOUR T-SHIRT.</div><h1>WEAR YOUR<br><em>OWN STYLE.</em></h1><p>Custom printed T-shirts made around your ideas. Pick your style, choose a colour, upload your artwork and send your order directly to us.</p><div class="hero-action-panel"><a class="btn" id="shopCta" href="shop.html">SHOP COLLECTION</a><a class="btn light" id="customCta" href="customize.html">MAKE IT YOURS</a></div></div>
@@ -313,6 +323,37 @@ $("orderBtn").addEventListener("click",()=>{const name=$("customer").value.trim(
 $("year").textContent=new Date().getFullYear();updatePreview();
 </script>
 <script src="catalog.js"></script>
+<script>
+let reyaInstallPrompt = null;
+const reyaInstallBanner = document.getElementById("reyaInstallBanner");
+const reyaInstallButton = document.getElementById("reyaInstallButton");
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  reyaInstallPrompt = event;
+  reyaInstallButton.textContent = "INSTALL APP ↓";
+});
+window.addEventListener("appinstalled", () => {
+  reyaInstallBanner.hidden = true;
+  reyaInstallPrompt = null;
+});
+reyaInstallButton.addEventListener("click", async () => {
+  if (reyaInstallPrompt) {
+    reyaInstallPrompt.prompt();
+    await reyaInstallPrompt.userChoice;
+    reyaInstallPrompt = null;
+    return;
+  }
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (isStandalone) {
+    reyaInstallBanner.hidden = true;
+  } else if (isIOS) {
+    alert('To install REYA: tap the Share button in Safari, then choose "Add to Home Screen".');
+  } else {
+    alert('To install REYA: open the browser menu (⋮) and choose "Install app" or "Add to Home screen". If the option is missing, refresh the page and try again in Chrome.');
+  }
+});
+</script>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
