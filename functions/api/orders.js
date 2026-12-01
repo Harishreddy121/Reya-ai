@@ -45,7 +45,7 @@ export async function onRequest({request,env}) {
    const allowed=["PENDING_PAYMENT","PAID","PROCESSING","SHIPPED","DELIVERED","CANCELLED"];
    if(!id||!allowed.includes(status)) return json({error:"Invalid order or status."},400);
    if(status==="PAID") return json({error:"PAID status can only be set after Razorpay payment verification is integrated."},403);
-   const result=await env.DB.prepare("UPDATE orders SET status=?, updated_at=datetime('now') WHERE id=?").bind(status,id).run();
+   const existing=await env.DB.prepare("SELECT payment_status FROM orders WHERE id=?").bind(id).first(); if(!existing) return json({error:"Order not found."},404); if(["PROCESSING","SHIPPED","DELIVERED"].includes(status) && existing.payment_status!=="PAID") return json({error:"Payment is not verified. This order cannot move to fulfilment yet."},403); const result=await env.DB.prepare("UPDATE orders SET status=?, updated_at=datetime('now') WHERE id=?").bind(status,id).run();
    if(!result.meta?.changes) return json({error:"Order not found."},404);
    return json({ok:true,message:"Order status updated."});
   }
