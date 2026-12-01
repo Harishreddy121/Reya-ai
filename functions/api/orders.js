@@ -25,7 +25,7 @@ export async function onRequest({request,env}) {
    const name=clean(a.fullName,100), mobile=clean(a.mobile,10), pin=clean(a.pin,6);
    const product=clean(p.name,120), size=clean(p.size,8), colour=clean(p.colour,24);
    const qty=Number(p.qty), price=Number(p.price);
-   if(!name||!/^[6-9]\\d{9}$/.test(mobile)||!/^\\d{6}$/.test(pin)) return json({error:"Please enter valid customer name, mobile number and PIN code."},400);
+   if(!name||!/^[6-9]\d{9}$/.test(mobile)||!/^\d{6}$/.test(pin)) return json({error:"Please enter valid customer name, mobile number and PIN code."},400);
    if(!product||!size||!colour||!Number.isInteger(qty)||qty<1||qty>10||!Number.isInteger(price)||price<1||price>100000) return json({error:"Invalid product or quantity details."},400);
    const fields=["state","district","city","village","door"];
    const address={}; for(const k of fields){address[k]=clean(a[k],100);if(!address[k])return json({error:"Please complete all delivery address fields."},400)}
