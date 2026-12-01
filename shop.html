@@ -196,17 +196,18 @@ const productsRoot=document.getElementById("products");
 // New product cards are added at the end of the HTML; reverse them so the newest collection appears first.
 const cards=[...productsRoot.querySelectorAll(".product")].reverse();
 cards.forEach(card=>productsRoot.appendChild(card));
+const getCards=()=>[...productsRoot.querySelectorAll(".product")];
 let gender="";
 document.querySelectorAll(".gender-btn").forEach(btn=>btn.addEventListener("click",()=>{
  gender=btn.dataset.gender;document.querySelectorAll(".gender-btn").forEach(x=>x.classList.toggle("selected",x===btn));
  document.getElementById("styleFilters").hidden=false;
- cards.forEach(c=>c.style.display=c.dataset.gender===gender?"block":"none");
+ getCards().forEach(c=>c.style.display=c.dataset.gender===gender?"block":"none");
  document.querySelector(".section-head h2").textContent=gender==="Male"?"Men's collection":"Women's collection";
  document.querySelector(".section-head p").textContent="Choose your fit and customize your tee.";
 }));
 document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{
  document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===btn));
- cards.forEach(c=>c.style.display=c.dataset.gender===gender&&(btn.dataset.filter==="All"||c.dataset.kind===btn.dataset.filter)?"block":"none");
+ getCards().forEach(c=>c.style.display=c.dataset.gender===gender&&(btn.dataset.filter==="All"||c.dataset.kind===btn.dataset.filter)?"block":"none");
 }));
 cards.forEach(card=>card.addEventListener("click",()=>{const name=card.querySelector("h3").textContent;location.href="product.html?product="+encodeURIComponent(name)}));
 document.querySelectorAll(".product-info button").forEach(b=>b.addEventListener("click",e=>e.stopPropagation()));
