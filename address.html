@@ -43,7 +43,7 @@ async function startPayment(orderId,address){
    $("saved").classList.add("show");$("saved").textContent="PAYMENT SUCCESSFUL · ORDER CONFIRMED\nOrder reference: "+orderId+"\nPayment ID: "+response.razorpay_payment_id;
    $("msg").textContent="Thank you. Your REYA order is confirmed.";
    sessionStorage.removeItem("reyaPendingOrderId");sessionStorage.removeItem("reyaCheckoutProduct");
-   $("submitButton").disabled=true;
+   document.querySelector(".submit").disabled=true;
   }catch(error){$("msg").textContent=error.message+" Please contact REYA and share payment ID: "+response.razorpay_payment_id}
  },
  modal:{ondismiss:function(){$("msg").textContent="Payment cancelled or closed. Your order is still Pending Payment; tap Pay Now to retry."}},
