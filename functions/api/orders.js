@@ -31,6 +31,13 @@ export async function onRequest({request,env}) {
    const name=clean(a.fullName,100), mobile=clean(a.mobile,10), pin=clean(a.pin,6);
    const product=clean(p.name,120), size=clean(p.size,8), colour=clean(p.colour,24);
    const qty=Number(p.qty), price=Number(p.price);
+   const catalogPrices={
+    "Classic Oversized Tee":349,"Essential Regular Tee":349,"Premium Print Tee":349,"Streetwear Oversized":349,
+    "Lightning Patch Oversized Tee":349,"Celestial Aura Oversized Tee":499,"Divine Shadow Oversized Tee":499,
+    "Volt Legacy Oversized Tee":349,"Porshe edition":499
+   };
+   const trustedPrice=catalogPrices[product];
+   if(!Number.isInteger(trustedPrice)||price!==trustedPrice) return json({error:"Product price could not be verified. Please refresh the product page and try again."},400);
    if(!name||!/^[6-9]\d{9}$/.test(mobile)||!/^[0-9]{6}$/.test(pin)) return json({error:"Please enter valid customer name, mobile number and PIN code."},400);
    if(!product||!size||!colour||!Number.isInteger(qty)||qty<1||qty>10||!Number.isInteger(price)||price<1||price>100000) return json({error:"Invalid product or quantity details."},400);
    const fields=["state","district","city","village","door"];
