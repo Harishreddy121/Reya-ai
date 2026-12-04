@@ -8,10 +8,16 @@ const schema = `CREATE TABLE IF NOT EXISTS orders (
  village TEXT NOT NULL, door TEXT NOT NULL, pin TEXT NOT NULL,
  product_name TEXT NOT NULL, size TEXT NOT NULL, colour TEXT NOT NULL,
  quantity INTEGER NOT NULL, unit_price INTEGER NOT NULL, total_amount INTEGER NOT NULL,
- image TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')),
+ image TEXT, razorpay_order_id TEXT, razorpay_payment_id TEXT,
+ created_at TEXT NOT NULL DEFAULT (datetime('now')),
  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 )`;
-async function init(db){await db.prepare(schema).run()}
+async function init(db){
+ await db.prepare(schema).run();
+ for (const column of ["razorpay_order_id TEXT","razorpay_payment_id TEXT"]) {
+  try { await db.prepare("ALTER TABLE orders ADD COLUMN "+column).run(); } catch(e) { /* Column already exists. */ }
+ }
+}
 function clean(v,n=120){return String(v??"").trim().slice(0,n)}
 export async function onRequest({request,env}) {
  if(request.method==="OPTIONS") return new Response(null,{headers:cors});
@@ -25,14 +31,14 @@ export async function onRequest({request,env}) {
    const name=clean(a.fullName,100), mobile=clean(a.mobile,10), pin=clean(a.pin,6);
    const product=clean(p.name,120), size=clean(p.size,8), colour=clean(p.colour,24);
    const qty=Number(p.qty), price=Number(p.price);
-   if(!name||!/^[6-9]\d{9}$/.test(mobile)||!/^\d{6}$/.test(pin)) return json({error:"Please enter valid customer name, mobile number and PIN code."},400);
+   if(!name||!/^[6-9]\d{9}$/.test(mobile)||!/^[0-9]{6}$/.test(pin)) return json({error:"Please enter valid customer name, mobile number and PIN code."},400);
    if(!product||!size||!colour||!Number.isInteger(qty)||qty<1||qty>10||!Number.isInteger(price)||price<1||price>100000) return json({error:"Invalid product or quantity details."},400);
    const fields=["state","district","city","village","door"];
    const address={}; for(const k of fields){address[k]=clean(a[k],100);if(!address[k])return json({error:"Please complete all delivery address fields."},400)}
    const id="RY"+Date.now().toString(36).toUpperCase()+crypto.randomUUID().slice(0,6).toUpperCase();
    await env.DB.prepare(`INSERT INTO orders (id,status,payment_status,customer_name,mobile,state,district,city,village,door,pin,product_name,size,colour,quantity,unit_price,total_amount,image) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
     .bind(id,"PENDING_PAYMENT","UNPAID",name,mobile,address.state,address.district,address.city,address.village,address.door,pin,product,size,colour,qty,price,price*qty,clean(p.image,500)).run();
-   return json({ok:true,orderId:id,status:"PENDING_PAYMENT",message:"Order details saved. Online payment is not enabled yet; this is not a confirmed order."},201);
+   return json({ok:true,orderId:id,status:"PENDING_PAYMENT",message:"Delivery details saved. Complete payment to confirm your order."},201);
   }
   const auth=request.headers.get("Authorization")||"";
   if(!env.ADMIN_PASSWORD||auth!=="Bearer "+env.ADMIN_PASSWORD) return json({error:"Admin authentication required."},401);
@@ -49,7 +55,7 @@ export async function onRequest({request,env}) {
    const id=clean(body.id,80), status=clean(body.status,30);
    const allowed=["PENDING_PAYMENT","PAID","PROCESSING","SHIPPED","DELIVERED","CANCELLED"];
    if(!id||!allowed.includes(status)) return json({error:"Invalid order or status."},400);
-   if(status==="PAID") return json({error:"PAID status can only be set after Razorpay payment verification is integrated."},403);
+   if(status==="PAID") return json({error:"PAID status can only be set after Razorpay payment verification."},403);
    const existing=await env.DB.prepare("SELECT payment_status FROM orders WHERE id=?").bind(id).first(); if(!existing) return json({error:"Order not found."},404); if(["PROCESSING","SHIPPED","DELIVERED"].includes(status) && existing.payment_status!=="PAID") return json({error:"Payment is not verified. This order cannot move to fulfilment yet."},403); const result=await env.DB.prepare("UPDATE orders SET status=?, updated_at=datetime('now') WHERE id=?").bind(status,id).run();
    if(!result.meta?.changes) return json({error:"Order not found."},404);
    return json({ok:true,message:"Order status updated."});
