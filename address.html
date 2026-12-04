@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><title>REYA | Delivery Address</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090909"><title>REYA | Delivery Address & Payment</title>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#211a10,#090909 55%);color:#f3eee3;font:15px Inter,system-ui,Arial}.top{height:76px;background:linear-gradient(110deg,#080808,#17130d,#080808);border-bottom:1px solid #8e6b2d;display:flex;align-items:center;justify-content:center}.brand{font:700 34px Georgia,serif;letter-spacing:5px;color:#f4e4bd;text-decoration:none}.brand small{display:block;text-align:center;font:700 8px Arial;letter-spacing:1.2px;color:#d8ad55}.wrap{max-width:900px;margin:auto;padding:24px 18px}.back{background:transparent;border:1px solid #806238;color:#e4c78e;padding:10px 14px;border-radius:4px;font-weight:800;cursor:pointer}.heading{font:700 32px Georgia,serif;color:#f3e7d0;margin:22px 0 6px}.sub{color:#a99d8a;font-size:12px;line-height:1.7}.panel{background:#11100d;border:1px solid #5b4729;padding:22px;margin-top:22px;border-radius:6px}.panel h2{font:700 20px Georgia,serif;color:#e6c783;margin:0 0 16px}.product{display:flex;align-items:center;gap:15px}.product img{width:76px;height:88px;object-fit:cover;border:1px solid #574328}.product strong{display:block;color:#f2dfb9;margin-bottom:6px}.product span{font-size:12px;color:#b9ad9b;line-height:1.7}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;color:#d9c8a7;font-size:10px;font-weight:900;letter-spacing:1px;margin:0 0 7px}.field input{width:100%;background:#0b0b0a;border:1px solid #594a34;color:#f3eee3;padding:13px;border-radius:3px;outline:none}.field input:focus{border-color:#d8b56e}.full{grid-column:1/-1}.submit{width:100%;margin-top:20px;padding:15px;border:1px solid #e1c17d;background:linear-gradient(135deg,#d8b56e,#a77b35);color:#100d08;font-weight:900;cursor:pointer}.msg{font-size:12px;color:#e4c17a;min-height:18px;margin-top:12px;line-height:1.6}.fine{font-size:11px;color:#9f9585;line-height:1.7;margin-top:16px}.saved{display:none;margin-top:18px;padding:15px;border:1px solid #806238;color:#e4c17a;background:#17130d;line-height:1.7}.saved.show{display:block}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#211a10,#090909 55%);color:#f3eee3;font:15px Inter,system-ui,Arial}.top{height:76px;background:linear-gradient(110deg,#080808,#17130d,#080808);border-bottom:1px solid #8e6b2d;display:flex;align-items:center;justify-content:center}.brand{font:700 34px Georgia,serif;letter-spacing:5px;color:#f4e4bd;text-decoration:none}.brand small{display:block;text-align:center;font:700 8px Arial;letter-spacing:1.2px;color:#d8ad55}.wrap{max-width:900px;margin:auto;padding:24px 18px}.back{background:transparent;border:1px solid #806238;color:#e4c78e;padding:10px 14px;border-radius:4px;font-weight:800;cursor:pointer}.heading{font:700 32px Georgia,serif;color:#f3e7d0;margin:22px 0 6px}.sub{color:#a99d8a;font-size:12px;line-height:1.7}.panel{background:#11100d;border:1px solid #5b4729;padding:22px;margin-top:22px;border-radius:6px}.panel h2{font:700 20px Georgia,serif;color:#e6c783;margin:0 0 16px}.product{display:flex;align-items:center;gap:15px}.product img{width:76px;height:88px;object-fit:cover;border:1px solid #574328}.product strong{display:block;color:#f2dfb9;margin-bottom:6px}.product span{font-size:12px;color:#b9ad9b;line-height:1.7}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;color:#d9c8a7;font-size:10px;font-weight:900;letter-spacing:1px;margin:0 0 7px}.field input{width:100%;background:#0b0b0a;border:1px solid #594a34;color:#f3eee3;padding:13px;border-radius:3px;outline:none}.field input:focus{border-color:#d8b56e}.full{grid-column:1/-1}.submit{width:100%;margin-top:20px;padding:15px;border:1px solid #e1c17d;background:linear-gradient(135deg,#d8b56e,#a77b35);color:#100d08;font-weight:900;cursor:pointer}.submit:disabled{opacity:.65;cursor:wait}.msg{font-size:12px;color:#e4c17a;min-height:18px;margin-top:12px;line-height:1.6}.fine{font-size:11px;color:#9f9585;line-height:1.7;margin-top:16px}.saved{display:none;margin-top:18px;padding:15px;border:1px solid #806238;color:#e4c17a;background:#17130d;line-height:1.7;white-space:pre-line}.saved.show{display:block}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:16px}.heading{font-size:27px}}
 </style></head><body>
 <header class="top"><a class="brand" href="index.html">REYA<small>DESIGNED BY YOU · PRINTED BY REYA</small></a></header>
-<main class="wrap"><button class="back" onclick="history.back()">← BACK</button><div class="heading">Delivery Address</div><div class="sub">Enter your complete delivery address before continuing.</div>
+<main class="wrap"><button class="back" onclick="history.back()">← BACK</button><div class="heading">Delivery Address</div><div class="sub">Enter your complete delivery address, then pay securely to confirm your order.</div>
 <section class="panel"><h2>YOUR ORDER</h2><div class="product"><img id="pimg" alt="Selected T-shirt"><div><strong id="pname">T-shirt</strong><span id="pmeta"></span><br><span id="pprice"></span></div></div></section>
 <form class="panel" id="addressForm"><h2>DELIVERY DETAILS</h2><div class="grid">
 <div class="field full"><label for="fullName">FULL NAME</label><input id="fullName" autocomplete="name" placeholder="Enter your full name" required></div>
@@ -16,12 +17,60 @@
 <div class="field"><label for="village">VILLAGE / AREA</label><input id="village" placeholder="Enter village or area" required></div>
 <div class="field"><label for="door">DOOR NUMBER</label><input id="door" autocomplete="address-line1" placeholder="House / Door number" required></div>
 <div class="field"><label for="pin">PIN CODE</label><input id="pin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6-digit PIN code" required></div>
-</div><button class="submit" type="submit">SAVE ADDRESS & CONTINUE</button><div class="msg" id="msg" role="status"></div><div class="saved" id="saved"></div>
-<p class="fine">Your order details are saved securely in REYA's order database as Pending Payment. This does not confirm the order. Online payment will be enabled after payment gateway integration.</p></form>
+</div><button class="submit" type="submit">SAVE ADDRESS & PAY NOW</button><div class="msg" id="msg" role="status"></div><div class="saved" id="saved" aria-live="polite"></div>
+<p class="fine">Your delivery details are stored as Pending Payment first. Your order becomes confirmed only after Razorpay payment signature verification succeeds. If you close or cancel the payment window, the order remains unpaid.</p></form>
 </main>
 <script>
 const order=JSON.parse(sessionStorage.getItem("reyaCheckoutProduct")||"null");
-if(order){document.getElementById("pname").textContent=order.name;document.getElementById("pmeta").textContent="Size: "+order.size+" · Colour: "+order.colour+" · Qty: "+order.qty;document.getElementById("pprice").textContent="₹"+(order.price*order.qty);document.getElementById("pimg").src=order.image||""}
-else{document.getElementById("pmeta").textContent="Please go back and select a product first."}
-document.getElementById("addressForm").addEventListener("submit",async e=>{e.preventDefault();const mobile=document.getElementById("mobile").value.trim(),pin=document.getElementById("pin").value.trim(),msg=document.getElementById("msg"),btn=document.querySelector(".submit");if(!order){msg.textContent="Please select a product first.";return}if(!/^[6-9]\d{9}$/.test(mobile)){msg.textContent="Enter a valid 10-digit Indian mobile number.";return}if(!/^\d{6}$/.test(pin)){msg.textContent="Enter a valid 6-digit PIN code.";return}const address={};["fullName","mobile","state","district","city","village","door","pin"].forEach(id=>address[id]=document.getElementById(id).value.trim());btn.disabled=true;btn.textContent="SAVING ORDER…";msg.textContent="";try{const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"create",product:order,address})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Could not save order.");sessionStorage.setItem("reyaDeliveryAddress",JSON.stringify(address));document.getElementById("saved").classList.add("show");document.getElementById("saved").textContent="Order reference: "+data.orderId+"\\nStatus: PENDING PAYMENT\\nYour details are saved, but this is NOT a confirmed order. Online payment will be enabled after Razorpay integration.";msg.textContent="Order details saved successfully."}catch(err){msg.textContent=err.message}finally{btn.disabled=false;btn.textContent="SAVE ADDRESS & CONTINUE"}});
+const savedAddress=JSON.parse(sessionStorage.getItem("reyaDeliveryAddress")||"null");
+const existingOrderId=sessionStorage.getItem("reyaPendingOrderId");
+const $=id=>document.getElementById(id);
+if(order){$("pname").textContent=order.name;$("pmeta").textContent="Size: "+order.size+" · Colour: "+order.colour+" · Qty: "+order.qty;$("pprice").textContent="₹"+(order.price*order.qty);$("pimg").src=order.image||""}
+else{$("pmeta").textContent="Please go back and select a product first."}
+if(savedAddress){Object.entries(savedAddress).forEach(([k,v])=>{if($(k))$(k).value=v})}
+async function startPayment(orderId,address){
+ const createResponse=await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({orderId})});
+ const paymentOrder=await createResponse.json();
+ if(!createResponse.ok)throw new Error(paymentOrder.error||"Could not start Razorpay checkout.");
+ if(!window.Razorpay)throw new Error("Razorpay Checkout did not load. Check your internet connection and try again.");
+ const options={key:paymentOrder.key_id,amount:paymentOrder.amount,currency:paymentOrder.currency,name:"REYA Custom Tees",description:"REYA T-shirt order",order_id:paymentOrder.order_id,prefill:{name:address.fullName,contact:address.mobile},notes:{reya_order_id:orderId},theme:{color:"#c9a35b"},
+ handler:async function(response){
+  $("msg").textContent="Verifying your payment securely…";
+  try{
+   const verifyResponse=await fetch("/api/verify-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({orderId,razorpay_payment_id:response.razorpay_payment_id,razorpay_order_id:response.razorpay_order_id,razorpay_signature:response.razorpay_signature})});
+   const result=await verifyResponse.json();
+   if(!verifyResponse.ok)throw new Error(result.error||"Payment verification failed.");
+   $("saved").classList.add("show");$("saved").textContent="PAYMENT SUCCESSFUL · ORDER CONFIRMED\nOrder reference: "+orderId+"\nPayment ID: "+response.razorpay_payment_id;
+   $("msg").textContent="Thank you. Your REYA order is confirmed.";
+   sessionStorage.removeItem("reyaPendingOrderId");sessionStorage.removeItem("reyaCheckoutProduct");
+   $("submitButton").disabled=true;
+  }catch(error){$("msg").textContent=error.message+" Please contact REYA and share payment ID: "+response.razorpay_payment_id}
+ },
+ modal:{ondismiss:function(){$("msg").textContent="Payment cancelled or closed. Your order is still Pending Payment; tap Pay Now to retry."}},
+};
+ const checkout=new Razorpay(options);
+ checkout.on("payment.failed",function(response){$("msg").textContent=response.error?.description||"Payment failed. Your order remains unpaid. Please try again."});
+ checkout.open();
+}
+$("addressForm").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=$(".submit"),msg=$("msg");
+ if(!order){msg.textContent="Please select a product first.";return}
+ const mobile=$("mobile").value.trim(),pin=$("pin").value.trim();
+ if(!/^[6-9]\d{9}$/.test(mobile)){msg.textContent="Enter a valid 10-digit Indian mobile number.";return}
+ if(!/^\d{6}$/.test(pin)){msg.textContent="Enter a valid 6-digit PIN code.";return}
+ const address={};["fullName","mobile","state","district","city","village","door","pin"].forEach(id=>address[id]=$(id).value.trim());
+ if(Object.values(address).some(v=>!v)){msg.textContent="Please complete all delivery address fields.";return}
+ btn.disabled=true;btn.textContent="PREPARING SECURE PAYMENT…";msg.textContent="";
+ try{
+  let orderId=existingOrderId||sessionStorage.getItem("reyaPendingOrderId");
+  if(!orderId){
+   const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"create",product:order,address})});
+   const data=await r.json();if(!r.ok)throw new Error(data.error||"Could not save delivery details.");
+   orderId=data.orderId;sessionStorage.setItem("reyaPendingOrderId",orderId);
+  }
+  sessionStorage.setItem("reyaDeliveryAddress",JSON.stringify(address));
+  await startPayment(orderId,address);
+ }catch(err){msg.textContent=err.message}
+ finally{btn.disabled=false;btn.textContent="SAVE ADDRESS & PAY NOW"}
+});
 </script></body></html>
